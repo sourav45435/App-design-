@@ -1,0 +1,83 @@
+import 'package:flutter/material.dart';
+
+class AllSetConfirmationScreen extends StatelessWidget {
+const AllSetConfirmationScreen({super.key});
+
+@override
+Widget build(BuildContext context) {
+// Approximate primary color from the design
+final Color primaryColor = Color(0xFFFF6B3A);
+
+return Scaffold(
+// The background color is white/light gray based on the mockup
+backgroundColor: Colors.white,
+body: Center(
+child: Padding(
+padding: const EdgeInsets.symmetric(horizontal: 40.0),
+child: Column(
+mainAxisAlignment: MainAxisAlignment.center,
+children: <Widget>[
+// --- Fox Image (Rua) Placeholder ---
+// The fox image is large and central on this screen
+Image.asset(
+'assets/rua_fox.png', // Replace with your actual asset path
+height: 180, // Larger size for emphasis
+),
+const SizedBox(height: 40),
+
+// --- Main Title ---
+const Text(
+"You're All Set!",
+textAlign: TextAlign.center,
+style: TextStyle(
+fontSize: 34,
+fontWeight: FontWeight.bold,
+color: Colors.black87,
+),
+),
+const SizedBox(height: 10),
+
+// --- Subtitle/Confirmation Message ---
+Padding(
+padding: const EdgeInsets.symmetric(horizontal: 16.0),
+child: Text(
+'Your profile is ready and set up successfully. Let the learning begin!',
+textAlign: TextAlign.center,
+style: TextStyle(
+fontSize: 16,
+color: Colors.grey[600],
+),
+),
+),
+const SizedBox(height: 80),
+
+// --- Main Call to Action Button ---
+SizedBox(
+width: double.infinity,
+height: 55,
+child: ElevatedButton(
+onPressed: () {
+// TODO: Navigate to the main application Home screen (Language Learning)
+// The design calls the button "Continue to my courses" or similar
+Navigator.pushReplacementNamed(context, '/home');
+},
+style: ElevatedButton.styleFrom(
+backgroundColor: primaryColor,
+shape: RoundedRectangleBorder(
+borderRadius: BorderRadius.circular(12),
+),
+elevation: 5,
+),
+child: const Text(
+'Continue to my courses',
+style: TextStyle(fontSize: 18, color: Colors.white, fontWeight: FontWeight.bold),
+),
+),
+),
+],
+),
+),
+),
+);
+}
+}

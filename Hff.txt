@@ -1,0 +1,119 @@
+import 'package:flutter/material.dart';
+
+class LanguageLearningHomeScreen extends StatelessWidget {
+const LanguageLearningHomeScreen({super.key});
+
+@override
+Widget build(BuildContext context) {
+final Color primaryColor = const Color(0xFFFF6B3A); // Approximate primary color
+
+// Data structure for lessons (simplified)
+final List<Map<String, dynamic>> lessons = [
+{'category': 'Getting Started', 'items': ['Asking for names', 'Basics of Greetings', 'Introducing Yourself']},
+{'category': 'Vocabulary', 'items': ['Basic Vocabulary', 'Common Phrases']},
+{'category': 'Grammar', 'items': ['Nouns and Articles', 'Definite and Indefinite Articles', 'Pronouns', 'Common Verbs']},
+{'category': 'Conversations', 'items': ['Asking Questions', 'Making Requests', 'Ordering Food']},
+// ... Add more categories as per your design
+];
+
+return Scaffold(
+appBar: AppBar(
+backgroundColor: Colors.white,
+elevation: 0,
+centerTitle: false, // Title aligned to the left
+title: Text(
+'JoLingo', // App name from the mockup
+style: TextStyle(
+color: Colors.black,
+fontSize: 28,
+fontWeight: FontWeight.bold,
+),
+),
+actions: [
+// Assuming a profile/settings icon on the right
+IconButton(
+icon: Icon(Icons.account_circle, color: Colors.grey[700], size: 30),
+onPressed: () {
+// TODO: Navigate to profile/settings
+},
+),
+],
+),
+body: CustomScrollView(
+slivers: [
+SliverPadding(
+padding: const EdgeInsets.all(16.0),
+sliver: SliverList(
+delegate: SliverChildBuilderDelegate(
+(context, index) {
+final category = lessons[index];
+return Column(
+crossAxisAlignment: CrossAxisAlignment.start,
+children: [
+Padding(
+padding: const EdgeInsets.symmetric(vertical: 16.0),
+child: Text(
+category['category'],
+style: TextStyle(
+fontSize: 22,
+fontWeight: FontWeight.bold,
+color: primaryColor,
+),
+),
+),
+// List of individual lessons within the category
+...category['items'].map<Widget>((lessonTitle) {
+return Card(
+margin: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 4.0),
+elevation: 2,
+shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+child: ListTile(
+leading: Icon(Icons.bookmark_border, color: primaryColor), // Example icon
+title: Text(
+lessonTitle,
+style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+),
+trailing: const Icon(Icons.arrow_forward_ios, size: 18, color: Colors.grey),
+onTap: () {
+// TODO: Navigate to the specific lesson details page
+print('Tapped on: $lessonTitle');
+},
+),
+);
+}).toList(),
+const SizedBox(height: 20), // Space between categories
+],
+);
+},
+childCount: lessons.length,
+),
+),
+),
+],
+),
+// --- Bottom Navigation Bar (Placeholder) ---
+bottomNavigationBar: BottomNavigationBar(
+items: const <BottomNavigationBarItem>[
+BottomNavigationBarItem(
+icon: Icon(Icons.home),
+label: 'Home',
+),
+BottomNavigationBarItem(
+icon: Icon(Icons.chat_bubble_outline),
+label: 'Chat',
+),
+BottomNavigationBarItem(
+icon: Icon(Icons.person_outline),
+label: 'Profile',
+),
+],
+currentIndex: 0, // Highlight 'Home'
+selectedItemColor: primaryColor,
+unselectedItemColor: Colors.grey,
+onTap: (index) {
+// TODO: Implement navigation for bottom bar
+},
+),
+);
+}
+}
